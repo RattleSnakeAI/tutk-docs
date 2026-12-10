@@ -1,164 +1,131 @@
-![TUTK Logo](Readme_image002.jpg)
+# TUTK IOTC Platform SDK — Knowledge Base
 
-# IOTC Platform Ver: 14W42P1_RC3 — Release Package
-
-> Copyright (c) 2010 by Throughtek Co., Ltd. All Rights Reserved.
-
-This package contains all the necessary modules for using the **TUTK IOTC platform**. For convenient reference, this package is divided into two major parts as described below.
+**SDK Version:** 14W42P1_RC3  
+**Branch:** `feat/ai-knowledge-base`  
+**Repository:** `RattleSnakeAI/tutk-docs`
 
 ---
 
-## Part 1 – Reference
+## Overview
 
-* **[Basic concept](./UserManual/Concept/index.htm)**  
-  Describes the basic architecture and terminology used in the TUTK IOTC platform to help users quickly become familiar with the draft concept.
-* **[Flow chart](./UserManual/FlowChart/index.htm)**  
-  Contains diagrams demonstrating the generic flow charts of devices and clients in the TUTK IOTC platform, alongside pseudo code explaining how devices and clients join the platform.
-* **[API reference guide](./UserManual/APIRefGuide/index.htm)**  
-  Provides a complete and comprehensive reference of each API, structure, and error code when programming for the TUTK IOTC platform.  
-  *(Note: If a security warning appears when opening this HTML file locally in Internet Explorer, enable **"Allow active content to run in files on My Computer"** in the browser's security settings.)*
-* **[AV Module Reference of Service Type](./UserManual/AVModule/ServiceType/index.htm)**  
-  Defines service types for the AV server in the AV module. Manufacturers can also define custom service types for their AV servers and clients.
-* **[AV Module Reference of AV IO Control](./UserManual/AVModule/AVIOControl/index.htm)**  
-  Provides a reference of TUTK-defined AV IO Control commands in the AV module. Manufacturers can also define custom AV IO Controls.
+This repository contains the TUTK IOTC Platform 14W42P1_RC3 release package, transformed from legacy HTML documentation into a clean, structured, machine-readable knowledge base optimized for AI coding agents (Copilot, Claude, Cursor, etc.).
+
+The original release package contents remain intact:
+- `Include/` — C header files (IOTCAPIs.h, RDTAPIs.h, AVAPIs.h, P2PTunnelAPIs.h)
+- `Lib/` — Precompiled libraries
+- `Sample/` — C/C++ sample implementations
+- `UserManual/` — Original legacy HTML manuals
+
+New AI-optimized documentation lives in `docs-ai/`.
 
 ---
 
-## Part 2 – Implementation
+## What Is TUTK IOTC?
 
-### 1. Header Files (`./Include/`)
-This folder contains the header files of the TUTK IOTC platform:
+The TUTK IOTC Platform enables P2P (peer-to-peer) and relay communication between IoT devices and client applications across NAT/firewall boundaries. It provides three data communication modules:
 
-| Header File | Purpose |
-| :--- | :--- |
-| **`IOTCAPIs.h`** | Type definitions and function declarations of the IOTC module. Should be included in all IOTC platform-related programs. |
-| **`RDTAPIs.h`** | Type definitions and function declarations of the Reliable Data Transfer (**RDT**) module for reliable data transfer between device and client. |
-| **`AVAPIs.h`** | Type definitions and function declarations of the Audio / Video (**AV**) module for streaming multimedia from device to client. |
-
----
-
-### 2. Library Files (`./Lib/`)
-To provide broad portability, the TUTK IOTC platform supports multiple platforms and toolchains. The corresponding precompiled libraries are located in the directories below:
-
-#### Mobile & Desktop Platforms
-
-| Platform | Configuration | Directory |
-| :--- | :--- | :--- |
-| **Android** | — | `./Lib/Android` |
-| **iOS** | — | `./Lib/iOS` |
-| **macOS** | — | `./Lib/MAC` |
-| **Windows** | Windows 32-bit | `./Lib/Windows/Win32` |
-| **Windows** | Windows 64-bit | `./Lib/Windows/x64` |
-
-#### Linux Architectures (`./Lib/Linux/`)
-<details>
-<summary><strong>Click to expand all 75 supported Linux configurations</strong></summary>
-
-| Configuration | Directory |
-| :--- | :--- |
-| `Arm_2518C_4.4.1` | `./Lib/Linux/Arm_2518C_4.4.1` |
-| `Arm_AIT8455P_4.4.1` | `./Lib/Linux/Arm_AIT8455P_4.4.1` |
-| `Arm_AML8726M3_4.6` | `./Lib/Linux/Arm_AML8726M3_4.6` |
-| `Arm_ASC8850_4.3.5` | `./Lib/Linux/Arm_ASC8850_4.3.5` |
-| `Arm_BCM4709_4.8.3` | `./Lib/Linux/Arm_BCM4709_4.8.3` |
-| `Arm_FSL_4.4.4` | `./Lib/Linux/Arm_FSL_4.4.4` |
-| `Arm_IMAPx15_4.7.3` | `./Lib/Linux/Arm_IMAPx15_4.7.3` |
-| `Arm_Mozart385s_4.3.5` | `./Lib/Linux/Arm_Mozart385s_4.3.5` |
-| `Arm_X41_4.8.2` | `./Lib/Linux/Arm_X41_4.8.2` |
-| `Arm7_Ti8168_4.3.3` | `./Lib/Linux/Arm7_Ti8168_4.3.3` |
-| `Arm9_380_4.6.3` | `./Lib/Linux/Arm9_380_4.6.3` |
-| `Arm9_A5S55_4.6.1` | `./Lib/Linux/Arm9_A5S55_4.6.1` |
-| `Arm9_AK3918_4.4.1` | `./Lib/Linux/Arm9_AK3918_4.4.1` |
-| `Arm9_AML8723M3_4.6` | `./Lib/Linux/Arm9_AML8723M3_4.6` |
-| `Arm9_AT91SAM9G45_4.5.1` | `./Lib/Linux/Arm9_AT91SAM9G45_4.5.1` |
-| `Arm9_DM365_3.4.3` | `./Lib/Linux/Arm9_DM365_3.4.3` |
-| `Arm9_DM365_4.2.0` | `./Lib/Linux/Arm9_DM365_4.2.0` |
-| `Arm9_EPN7530X_4.5.2` | `./Lib/Linux/Arm9_EPN7530X_4.5.2` |
-| `Arm9_GM8120_3.4.1` | `./Lib/Linux/Arm9_GM8120_3.4.1` |
-| `Arm9_GM8120_3.4.6` | `./Lib/Linux/Arm9_GM8120_3.4.6` |
-| `Arm9_GM8126_4.4.0` | `./Lib/Linux/Arm9_GM8126_4.4.0` |
-| `Arm9_GM8126_4.4.7` | `./Lib/Linux/Arm9_GM8126_4.4.7` |
-| `Arm9_GM8161_3.4.4` | `./Lib/Linux/Arm9_GM8161_3.4.4` |
-| `Arm9_GM8161_3.4.6` | `./Lib/Linux/Arm9_GM8161_3.4.6` |
-| `Arm9_GM8181_3.4.3` | `./Lib/Linux/Arm9_GM8181_3.4.3` |
-| `Arm9_Hi3512_3.4.3` | `./Lib/Linux/Arm9_Hi3512_3.4.3` |
-| `Arm9_Hi3512_4.4.1` | `./Lib/Linux/Arm9_Hi3512_4.4.1` |
-| `Arm9_Hi3515_3.4.3` | `./Lib/Linux/Arm9_Hi3515_3.4.3` |
-| `Arm9_Hi3515A_4.4.1` | `./Lib/Linux/Arm9_Hi3515A_4.4.1` |
-| `Arm9_Hi3516_4.4.1` | `./Lib/Linux/Arm9_Hi3516_4.4.1` |
-| `Arm9_Hi3518_4.4.1` | `./Lib/Linux/Arm9_Hi3518_4.4.1` |
-| `Arm9_Hi3520A_4.4.1` | `./Lib/Linux/Arm9_Hi3520A_4.4.1` |
-| `Arm9_Hi3520D_4.4.1` | `./Lib/Linux/Arm9_Hi3520D_4.4.1` |
-| `Arm9_Hi3521_4.4.1` | `./Lib/Linux/Arm9_Hi3521_4.4.1` |
-| `Arm9_Hi3531_4.4.1` | `./Lib/Linux/Arm9_Hi3531_4.4.1` |
-| `Arm9_Hi3531Libc_4.4.1` | `./Lib/Linux/Arm9_Hi3531Libc_4.4.1` |
-| `Arm9_Hi3535_4.4.1` | `./Lib/Linux/Arm9_Hi3535_4.4.1` |
-| `Arm9_Hi3716C_4.4.1` | `./Lib/Linux/Arm9_Hi3716C_4.4.1` |
-| `Arm9_jiakeX_4.4.1` | `./Lib/Linux/Arm9_jiakeX_4.4.1` |
-| `Arm9_N32903_4.2.1` | `./Lib/Linux/Arm9_N32903_4.2.1` |
-| `Arm9_N32905U1DN_4.2.1` | `./Lib/Linux/Arm9_N32905U1DN_4.2.1` |
-| `Arm9_N32905U1DN_4.4.1` | `./Lib/Linux/Arm9_N32905U1DN_4.4.1` |
-| `Arm9_Q1X_4.2.3` | `./Lib/Linux/Arm9_Q1X_4.2.3` |
-| `Arm9_S3C2440_4.1.2` | `./Lib/Linux/Arm9_S3C2440_4.1.2` |
-| `Arm9_Ti365_4.2.0` | `./Lib/Linux/Arm9_Ti365_4.2.0` |
-| `Arm9_Ti8107_4.3.3` | `./Lib/Linux/Arm9_Ti8107_4.3.3` |
-| `Arm9_trident_4.5.2` | `./Lib/Linux/Arm9_trident_4.5.2` |
-| `Arm11_A5S66_4.6.1` | `./Lib/Linux/Arm11_A5S66_4.6.1` |
-| `Arm11_BCM2835_4.5.1` | `./Lib/Linux/Arm11_BCM2835_4.5.1` |
-| `Arm11_BCM2835_4.8.3` | `./Lib/Linux/Arm11_BCM2835_4.8.3` |
-| `Arm11_CLFSX_4.4.1` | `./Lib/Linux/Arm11_CLFSX_4.4.1` |
-| `Arm11_IMAPx210_4.5.4` | `./Lib/Linux/Arm11_IMAPx210_4.5.4` |
-| `Arm11_SSD1935_3.4.6` | `./Lib/Linux/Arm11_SSD1935_3.4.6` |
-| `Arm11_SSD1937_4.3.2` | `./Lib/Linux/Arm11_SSD1937_4.3.2` |
-| `Arm926EJS_X_4.2.1` | `./Lib/Linux/Arm926EJS_X_4.2.1` |
-| `Armv5TE_FH8755_4.4.0` | `./Lib/Linux/Armv5TE_FH8755_4.4.0` |
-| `Armv5TE_GM8139_4.4.0` | `./Lib/Linux/Armv5TE_GM8139_4.4.0` |
-| `Armv7_TCC8925_4.4.1` | `./Lib/Linux/Armv7_TCC8925_4.4.1` |
-| `Armv7a_C2200_4.5.4` | `./Lib/Linux/Armv7a_C2200_4.5.4` |
-| `Armv7a_Hi8107_4.4.6` | `./Lib/Linux/Armv7a_Hi8107_4.4.6` |
-| `Mips_AR9331_4.3.3` | `./Lib/Linux/Mips_AR9331_4.3.3` |
-| `Mips_AR9331_4.6.3` | `./Lib/Linux/Mips_AR9331_4.6.3` |
-| `Mips_BCM7424B2_4.5.3` | `./Lib/Linux/Mips_BCM7424B2_4.5.3` |
-| `Mips_MST6i78_4.3.2` | `./Lib/Linux/Mips_MST6i78_4.3.2` |
-| `Mips_MST6i98_4.3.2` | `./Lib/Linux/Mips_MST6i98_4.3.2` |
-| `Mips_MT7620A_3.4.2` | `./Lib/Linux/Mips_MT7620A_3.4.2` |
-| `Mips_RalinkRT3352_3.4.2` | `./Lib/Linux/Mips_RalinkRT3352_3.4.2` |
-| `Mips_RalinkRT5350_3.4.2` | `./Lib/Linux/Mips_RalinkRT5350_3.4.2` |
-| `Mips_RalinkRTF5350_3.4.2` | `./Lib/Linux/Mips_RalinkRTF5350_3.4.2` |
-| `Mips_Realtek8196C_3.4.6` | `./Lib/Linux/Mips_Realtek8196C_3.4.6` |
-| `Mips_Realtek8196D_4.4.5` | `./Lib/Linux/Mips_Realtek8196D_4.4.5` |
-| `Mips_Realtek8196E_3.4.6` | `./Lib/Linux/Mips_Realtek8196E_3.4.6` |
-| `Mips_Realtek8197D_4.4.5` | `./Lib/Linux/Mips_Realtek8197D_4.4.5` |
-| `Unicore_SEP6200_4.4.2` | `./Lib/Linux/Unicore_SEP6200_4.4.2` |
-| `x64` | `./Lib/Linux/x64` |
-| `x86` | `./Lib/Linux/x86` |
-| `x86_TS269HX_4.5.1` | `./Lib/Linux/x86_TS269HX_4.5.1` |
-| `x86_X1000_4.7.2` | `./Lib/Linux/x86_X1000_4.7.2` |
-
-</details>
+| Module | Purpose |
+|--------|---------|
+| **IOTC** | Basic bidirectional data transfer between devices and clients (foundation layer) |
+| **RDT** | Reliable Data Transfer built on IOTC channels |
+| **AV** | Unidirectional A/V streaming from servers to clients |
+| **P2PTunnel** | Direct tunnel communication behind NAT |
 
 ---
 
-### 3. Sample Codes (`./Sample/`)
-Three types of sample codes demonstrate the **IOTC**, **RDT**, and **AV** modules (plus **P2PTunnel**) across multiple platforms:
+## Quick Start
 
-| Module | Platform | Directory |
-| :--- | :--- | :--- |
-| **IOTC** | Android | `./Sample/Android/Sample_IOTCAPIs` |
-| **IOTC** | Linux | `./Sample/Linux/Sample_IOTCAPIs` |
-| **IOTC** | Windows | `./Sample/Win32/Sample_IOTCAPIs` |
-| **IOTC** | 8051 | `./Sample/ASIX8051_220` |
-| **RDT** | Android | `./Sample/Android/Sample_RDTAPIs` |
-| **RDT** | Linux | `./Sample/Linux/Sample_RDTAPIs` |
-| **RDT** | Windows | `./Sample/Win32/Sample_RDTAPIs` |
-| **RDT** | iOS | `./Sample/iOS/Sample_RDTAPIs` |
-| **AV** | Android | `./Sample/Android/Sample_AVAPIs_Cleint`<br>`./Sample/Android/Sample_AVAPIs_Server` |
-| **AV** | Linux | `./Sample/Linux/Sample_AVAPIs` |
-| **AV** | Mac | `./Sample/MAC/Sample_AVAPIs` |
-| **AV** | Windows | `./Sample/Win32/Sample_AVAPIs_Client` |
-| **AV** | iOS | `./Sample/iOS/Sample_AVAPIs` |
-| **P2PTunnel** | Android | `./Sample/Linux/Sample_RDTAPIs/Sample_P2PTunnelAPIs` |
-| **P2PTunnel** | Linux | `./Sample/Linux/Sample_P2PTunnel` |
-| **P2PTunnel** | Mac | `./Sample/MAC/Sample_P2PTunnelAPIs` |
-| **P2PTunnel** | Windows | `./Sample/Win32/Sample_P2PTunnel` |
-| **P2PTunnel** | iOS | `./Sample/iOS/Sample_P2PTunnelAPIs` |
+### 1. Initialize Modules (in order)
+
+```c
+IOTC_Initialize();           // or IOTC_Initialize2(ip, port)
+avInitialize(4);             // max 4 AV channels
+// RDT_Initialize();         // if using RDT
+```
+
+### 2. Device Side (Server)
+
+```c
+IOTC_Login(UID, password, timeout);
+// Wait for client connection request
+IOTC_Accept(sessionID, timeout);
+// Now use IOTC_Write/IOTC_SessionRead or start AV server
+avServStart(sessionID, account, password, 0, servType, channelID);
+```
+
+### 3. Client Side
+
+```c
+int sid = IOTC_Connect_ByUID(deviceUID, 10);
+// Session established — communicate via IOTC_Write/IOTC_SessionRead
+// Or start AV client:
+int avCh = avClientStart(sid, account, password, 10, channelID);
+// Receive frames:
+avRecvFrameData(avCh, buffer, bufSize, &frameInfo, &infoSize, 5000);
+```
+
+### 4. Deinitialize (reverse order)
+
+```c
+avDeInitialize();
+// RDT_DeInitialize();
+IOTC_DeInitialize();
+```
+
+---
+
+## Repository Structure
+
+```
+/docs-ai/                        # AI-optimized Markdown documentation
+  01-concepts.md                 # Architecture, terminology, UID/SID, init order
+  02-flowcharts.md               # Connection flows, Mermaid diagrams
+  03-api-reference-iotc.md       # IOTC API reference (+ error codes -1 to -48)
+  04-api-reference-rdt.md        # RDT API reference (+ error codes -10000 to -10016)
+  05-api-reference-av.md         # AV API reference (+ error codes -20000 to -20024)
+  06-av-service-types-and-iocontrol.md  # AV service types, IO control commands
+/Include/                        # C header files (source of truth)
+/Lib/                            # Precompiled libraries
+/Sample/                         # C/C++ sample implementations
+/UserManual/                     # Original legacy HTML manuals (preserved)
+/.github/copilot-instructions.md # GitHub Copilot instructions
+AGENTS.md                        # AI agent domain expert guide
+llms.txt                         # LLM context file (index of all docs)
+README.md                        # This file
+CHANGELOG.md                     # Change log
+```
+
+---
+
+## Key Files
+
+| File | Purpose |
+|------|---------|
+| `AGENTS.md` | AI agent system guide — golden rules, pitfalls, error recovery |
+| `llms.txt` | LLM context file with annotated index to all documentation |
+| `.github/copilot-instructions.md` | GitHub Copilot-specific instructions |
+| `docs-ai/01-concepts.md` | Core concepts and architecture |
+| `docs-ai/02-flowcharts.md` | Connection flow diagrams |
+| `docs-ai/03-api-reference-iotc.md` | IOTC API reference |
+| `docs-ai/04-api-reference-rdt.md` | RDT API reference |
+| `docs-ai/05-api-reference-av.md` | AV API reference |
+| `docs-ai/06-av-service-types-and-iocontrol.md` | AV service types and IO controls |
+| `Include/IOTCAPIs.h` | IOTC header (source of truth) |
+| `Include/RDTAPIs.h` | RDT header (source of truth) |
+| `Include/AVAPIs.h` | AV header (source of truth) |
+| `Include/P2PTunnelAPIs.h` | P2P Tunnel header (source of truth) |
+
+---
+
+## Getting Help
+
+- Read `AGENTS.md` for golden rules, blocking/non-blocking behavior, and error recovery patterns
+- Read `llms.txt` for a complete index of all documentation and source files
+- Verify all API names, error codes, and struct fields against `Include/*.h`
+- See `Sample/Linux/` for canonical working examples
+
+---
+
+## License
+
+Original TUTK IOTC Platform SDK — see original release package for license terms.

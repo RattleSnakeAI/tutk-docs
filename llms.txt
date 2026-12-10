@@ -1,0 +1,61 @@
+# llms.txt
+
+TUTK IOTC Platform SDK (v14W42P1_RC3) — AI-Agent-Ready Knowledge Base
+
+This repository contains the TUTK IOTC Platform 14W42P1_RC3 release package transformed into a machine-readable knowledge base for AI coding agents.
+
+## SDK Overview
+
+The TUTK IOTC Platform enables P2P and relay communication between IoT devices and clients across NAT/firewall boundaries. Three data modules:
+
+- **IOTC** — Basic bidirectional data transfer (foundation layer)
+- **RDT** — Reliable Data Transfer built on IOTC channels
+- **AV** — Unidirectional A/V streaming built on IOTC channels
+- **P2PTunnel** — Direct tunnel communication behind NAT
+
+## Documentation Index
+
+### Concepts & Architecture
+- [`docs-ai/01-concepts.md`](docs-ai/01-concepts.md) — Core terminology, UID/SID mechanics, platform architecture, module initialization order, NAT penetration
+
+### Flowcharts & State Machines
+- [`docs-ai/02-flowcharts.md`](docs-ai/02-flowcharts.md) — IOTC/RDT/AV connection flows, AV IO control flow, Mermaid sequence diagrams
+
+### API References
+- [`docs-ai/03-api-reference-iotc.md`](docs-ai/03-api-reference-iotc.md) — Complete IOTC API: initialization, login, connect, accept, read/write, error codes (-1 to -48), enums, structs, callbacks
+- [`docs-ai/04-api-reference-rdt.md`](docs-ai/04-api-reference-rdt.md) — Complete RDT API: initialize, create/destroy channels, read/write, status, error codes (-10000 to -10016)
+- [`docs-ai/05-api-reference-av.md`](docs-ai/05-api-reference-av.md) — Complete AV API: avInitialize, avServStart, avClientStart, avSendFrameData, avRecvFrameData, avSendIOCtrl, avRecvIOCtrl, error codes (-20000 to -20024), enums, structs
+
+### AV Service Types & IO Controls
+- [`docs-ai/06-av-service-types-and-iocontrol.md`](docs-ai/06-av-service-types-and-iocontrol.md) — AV service type bit flags (0x0001-0x8000), IO control command constants (0x01FF-0x3B1), PTZ commands, usage patterns
+
+## Header Files (Source of Truth)
+
+- [`Include/IOTCAPIs.h`](Include/IOTCAPIs.h) — IOTC module API declarations, error codes, enums, structs, callbacks
+- [`Include/RDTAPIs.h`](Include/RDTAPIs.h) — RDT module API declarations, error codes, st_RDT_Status struct
+- [`Include/AVAPIs.h`](Include/AVAPIs.h) — AV module API declarations, error codes, AVIOCtrlType enum, st_FrameInfo struct, authFn callback
+- [`Include/P2PTunnelAPIs.h`](Include/P2PTunnelAPIs.h) — P2P Tunnel API declarations
+
+## Sample Code
+
+- [`Sample/Linux/`](Sample/Linux/) — Canonical C/C++ sample implementations for Linux
+- [`Sample/`](Sample/) — All sample implementations (platform-specific subdirectories)
+
+## AI Agent Context Files
+
+- [`AGENTS.md`](AGENTS.md) — System/Domain Expert Guide for AI agents working with TUTK protocols
+- [`.github/copilot-instructions.md`](.github/copilot-instructions.md) — GitHub Copilot-specific instructions
+- [`README.md`](README.md) — Repository overview and getting started
+- [`CHANGELOG.md`](CHANGELOG.md) — Change log for this knowledge base transformation
+
+## Quick Start for Agents
+
+1. Read `AGENTS.md` for golden rules, pitfalls, and error handling patterns
+2. Read `docs-ai/01-concepts.md` for architecture and initialization order
+3. Read `docs-ai/02-flowcharts.md` for connection sequences
+4. Reference the appropriate API reference file when implementing:
+   - IOTC: `docs-ai/03-api-reference-iotc.md`
+   - RDT: `docs-ai/04-api-reference-rdt.md`
+   - AV: `docs-ai/05-api-reference-av.md`
+   - AV IO controls: `docs-ai/06-av-service-types-and-iocontrol.md`
+5. Verify all API names, struct fields, and error numbers against `Include/*.h`
